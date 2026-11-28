@@ -109,7 +109,7 @@ public class BigramModel {
                 finalVocabulary[i] = vocabulary[i];
             }
             return  finalVocabulary; }
-    }
+    
 
     /*
      * @post: mVocabulary = prev(mVocabulary)
@@ -189,9 +189,20 @@ public class BigramModel {
      * @post: if sentence is probable, according to the model, $ret = true, else, $ret = false
      */
     public boolean isLegalSentence(String sentence) { // Question 5
-        // TODO: implement
-        return false;
-    }
+        if (sentence == null || sentence.isEmpty()) {
+            return true;
+        }
+        String[] words = sentence.split(" ");
+        for (int i = 0; i < words.length; i++) {
+            if (getWordIndex(words[i]) == ELEMENT_NOT_FOUND){
+                return false;}
+            if (i < words.length - 1 && getBigramCount(words[i], words[i + 1]) == 0) {
+                return false;
+                }
+            }
+        
+        return true;
+        }
 
     ///////////////////////////////////////////////////////////////////////////
     // Queries on the model - already implemented for you.
